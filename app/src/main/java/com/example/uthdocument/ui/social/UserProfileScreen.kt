@@ -1,5 +1,6 @@
 package com.example.uthdocument.ui.social
 
+import com.example.uthdocument.ui.theme.AppColors
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -118,7 +119,7 @@ fun UserProfileScreen(
                             fontWeight = FontWeight.SemiBold,
                             modifier = Modifier
                                 .clip(RoundedCornerShape(50))
-                                .background(Color(0xFFE6EDFF))
+                                .background(AppColors.tint)
                                 .padding(horizontal = 12.dp, vertical = 4.dp)
                         )
                         val detail = listOf(profile.faculty, profile.className).filter { it.isNotBlank() }.joinToString(" • ")
@@ -199,16 +200,16 @@ fun UploaderRow(
         .fillMaxWidth()
         .padding(horizontal = 16.dp, vertical = 4.dp)
         .clip(RoundedCornerShape(8.dp))
-        .background(Color(0xFFE8F1FF))
+        .background(AppColors.tint)
 
     if (uploaderId == null) {
         Row(
             modifier = rowModifier.padding(horizontal = 12.dp, vertical = 8.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            Icon(Icons.Default.AccountCircle, contentDescription = null, tint = Color(0xFF002D58), modifier = Modifier.size(18.dp))
+            Icon(Icons.Default.AccountCircle, contentDescription = null, tint = AppColors.title, modifier = Modifier.size(18.dp))
             Spacer(Modifier.width(6.dp))
-            Text("Người đăng: không rõ", fontSize = 12.sp, color = Color(0xFF002D58))
+            Text("Người đăng: không rõ", fontSize = 12.sp, color = AppColors.title)
         }
         return
     }
@@ -224,7 +225,7 @@ fun UploaderRow(
             .padding(horizontal = 12.dp, vertical = 8.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        Icon(Icons.Default.AccountCircle, contentDescription = null, tint = Color(0xFF002D58), modifier = Modifier.size(18.dp))
+        Icon(Icons.Default.AccountCircle, contentDescription = null, tint = AppColors.title, modifier = Modifier.size(18.dp))
         Spacer(Modifier.width(6.dp))
         val label = when {
             profile != null -> "Người đăng: ${profile.fullName} • ${profile.role.displayName}"
@@ -235,9 +236,9 @@ fun UploaderRow(
             text = label,
             fontSize = 12.sp,
             fontWeight = FontWeight.SemiBold,
-            color = Color(0xFF002D58),
+            color = AppColors.title,
             modifier = Modifier.weight(1f)
         )
-        Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = null, tint = Color(0xFF002D58))
+        Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = null, tint = AppColors.title)
     }
 }

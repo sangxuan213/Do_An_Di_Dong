@@ -1,5 +1,6 @@
 package com.example.uthdocument.ui.login
 
+import com.example.uthdocument.ui.theme.AppColors
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -72,8 +73,8 @@ fun LoginScreen(
     LaunchedEffect(state.loggedIn) { if (state.loggedIn) onLoginSuccess() }
 
     // Sử dụng màu trích xuất từ logo UTH (bạn có thể thay đổi sau trong theme)
-    val uthTeal = Color(0xFF007B7A)
-    val uthNavy = Color(0xFF002D58)
+    val uthTeal = AppColors.primary
+    val uthNavy = AppColors.title
 
     Column(
         modifier = Modifier

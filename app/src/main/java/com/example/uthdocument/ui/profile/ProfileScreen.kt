@@ -1,5 +1,6 @@
 package com.example.uthdocument.ui.profile
 
+import com.example.uthdocument.ui.theme.AppColors
 import android.widget.Toast
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -62,6 +63,7 @@ fun ProfileScreen(
     onNavigateToMyDocuments: () -> Unit = {},
     onNavigateToMessages: () -> Unit = {},
     onNavigateToDownloads: () -> Unit = {},
+    onNavigateToEditProfile: () -> Unit = {},
     viewModel: ProfileViewModel = viewModel(),
     bookmarkViewModel: BookmarkViewModel = viewModel()
 ) {
@@ -110,6 +112,11 @@ fun ProfileScreen(
 
         Spacer(modifier = Modifier.height(16.dp))
 
+        // Chế độ sáng / tối và màu chủ đạo
+        AppearanceSettings()
+
+        Spacer(modifier = Modifier.height(16.dp))
+
         SectionCard {
             Row(
                 modifier = Modifier
@@ -120,6 +127,17 @@ fun ProfileScreen(
                 Text(text = "Thông báo văn bản mới", modifier = Modifier.weight(1f))
                 // TODO (phối hợp Bạn B): nối với Firebase Cloud Messaging và lưu lựa chọn
                 Switch(checked = notificationsOn, onCheckedChange = { notificationsOn = it })
+            }
+            HorizontalDivider()
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clickable { onNavigateToEditProfile() }
+                    .padding(horizontal = 16.dp, vertical = 14.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Text(text = "Chỉnh sửa thông tin cá nhân", modifier = Modifier.weight(1f))
+                Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = null, tint = Color.Gray)
             }
             HorizontalDivider()
             Row(
@@ -217,7 +235,7 @@ private fun Header(profile: UserProfile) {
         fontWeight = FontWeight.SemiBold,
         modifier = Modifier
             .clip(RoundedCornerShape(50))
-            .background(Color(0xFFE6EDFF))
+            .background(AppColors.tint)
             .padding(horizontal = 12.dp, vertical = 4.dp)
     )
     Spacer(modifier = Modifier.height(4.dp))
@@ -229,7 +247,7 @@ private fun SectionCard(content: @Composable () -> Unit) {
     Card(
         modifier = Modifier.fillMaxWidth(),
         shape = RoundedCornerShape(12.dp),
-        colors = CardDefaults.cardColors(containerColor = Color.White),
+        colors = CardDefaults.cardColors(containerColor = AppColors.surface),
         elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
     ) {
         Column(verticalArrangement = Arrangement.Center) { content() }

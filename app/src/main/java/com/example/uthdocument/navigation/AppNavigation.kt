@@ -21,6 +21,7 @@ import com.example.uthdocument.ui.notifications.NotificationsScreen
 import com.example.uthdocument.ui.login.LoginScreen
 import com.example.uthdocument.ui.login.RegisterScreen
 import com.example.uthdocument.ui.main.MainScreen
+import com.example.uthdocument.ui.profile.EditProfileScreen
 import com.example.uthdocument.ui.social.MyDocumentsScreen
 import com.example.uthdocument.ui.social.UserProfileScreen
 
@@ -38,6 +39,7 @@ object Routes {
     const val CHAT = "chat/{chatId}"
     const val NOTIFICATIONS = "notifications"
     const val DOWNLOADS = "downloads"
+    const val EDIT_PROFILE = "edit_profile"
 
     fun document(id: String) = "document/$id"
     fun course(id: String) = "course/$id"
@@ -104,12 +106,18 @@ fun AppNavigation(
                 onNavigateToMessages = { navController.navigate(Routes.CHATS) },
                 onNavigateToNotifications = { navController.navigate(Routes.NOTIFICATIONS) },
                 onNavigateToDownloads = { navController.navigate(Routes.DOWNLOADS) },
+                onNavigateToEditProfile = { navController.navigate(Routes.EDIT_PROFILE) },
                 onLogout = {
                     navController.navigate(Routes.LOGIN) {
                         popUpTo(Routes.MAIN) { inclusive = true }
                     }
                 }
             )
+        }
+
+        // Chỉnh sửa thông tin cá nhân (mở từ Trang chủ hoặc màn Cá nhân)
+        composable(Routes.EDIT_PROFILE) {
+            EditProfileScreen(onBack = { navController.popBackStack() })
         }
 
         // Màn hình Quản trị Admin
