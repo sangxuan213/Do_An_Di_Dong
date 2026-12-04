@@ -15,20 +15,24 @@ import androidx.core.content.ContextCompat
 import com.example.uthdocument.R
 import com.example.uthdocument.data.update.AppUpdateRepository
 
-/** Khi app đang tắt: hiện thông báo "Có bản cập nhật mới" (mỗi phiên bản chỉ báo một lần). */
+/**
+ * Khi app đang tắt: chừng nào chưa cập nhật thì thông báo "Có bản cập nhật" còn hiện mãi.
+ * Thông báo được ghim (không vuốt đi được trên đa số máy), và mỗi lượt kiểm tra nền
+ * (~15 phút) lại hiện lại + rung/chuông nếu người dùng đã xóa nó. Cài bản mới là tự biến mất.
+ */
 object UpdateNotifier {
     private const val CHANNEL_ID = "uth_update_channel"
-    private const val PREFS = "update_notifier"
-    private const val KEY_NOTIFIED = "notified_version"
     private const val NOTIFICATION_ID = 2001
 
     suspend fun checkNow(context: Context) {
         val latest = AppUpdateRepository.fetchLatest() ?: return
         val installed = AppUpdateRepository.installedVersion(context)
-        if (latest.versionCode <= installed.code) return
 
-        val prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
-        if (prefs.getLong(KEY_NOTIFIED, 0L) >= latest.versionCode) return
+        if (latest.versionCode <= installed.code) {
+            // Đã cập nhật: gỡ thông báo cũ nếu còn
+            NotificationManagerCompat.from(context).cancel(NOTIFICATION_ID)
+            return
+        }
 
         val granted = Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU ||
             ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) ==
@@ -48,17 +52,20 @@ object UpdateNotifier {
             Intent(Intent.ACTION_VIEW, Uri.parse(latest.apkUrl)),
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
         )
-        val text = latest.notes.ifBlank { "Bấm để tải và cài đặt phiên bản mới." }
+        val text = "Bạn cần cập nhật lên bản ${latest.versionName} để tiếp tục sử dụng. Bấm để tải về." +
+            if (latest.notes.isNotBlank()) "\nCó gì mới: ${latest.notes}" else ""
         val notification = NotificationCompat.Builder(context, CHANNEL_ID)
             .setSmallIcon(R.drawable.ic_notification)
-            .setContentTitle("Có bản cập nhật UTH Documents ${latest.versionName}")
+            .setContentTitle("Cần cập nhật UTH Documents ${latest.versionName}")
             .setContentText(text)
             .setStyle(NotificationCompat.BigTextStyle().bigText(text))
             .setContentIntent(pending)
-            .setAutoCancel(true)
+            .setOngoing(true)        // ghim, không vuốt đi được
+            .setAutoCancel(false)    // bấm vào cũng không mất, tới khi cài bản mới
+            .setOnlyAlertOnce(false) // mỗi lần hiện lại đều rung/chuông
             .setPriority(NotificationCompat.PRIORITY_HIGH)
+            .setCategory(NotificationCompat.CATEGORY_REMINDER)
             .build()
         NotificationManagerCompat.from(context).notify(NOTIFICATION_ID, notification)
-        prefs.edit().putLong(KEY_NOTIFIED, latest.versionCode).apply()
     }
 }

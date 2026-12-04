@@ -63,7 +63,6 @@ fun MainScreen(
     AccountLockGuard(onLocked = onLogout)
     ExitConfirmHandler()
     RequestNotificationPermission()
-    UpdatePrompt()
 
     // rememberSaveable: quay lại từ màn chi tiết vẫn ở đúng tab cũ
     var selectedItem by rememberSaveable { mutableIntStateOf(0) }

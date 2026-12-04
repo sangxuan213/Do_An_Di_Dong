@@ -19,6 +19,7 @@ import com.example.uthdocument.fcm.ChatNotifier
 import com.example.uthdocument.fcm.FollowNotificationWorker
 import com.example.uthdocument.navigation.AppNavigation
 import com.example.uthdocument.navigation.Routes
+import com.example.uthdocument.ui.main.UpdatePrompt
 import com.example.uthdocument.ui.theme.ThemeState
 import com.example.uthdocument.ui.theme.UTHDocumentTheme
 
@@ -52,6 +53,8 @@ class MainActivity : ComponentActivity() {
                         pendingRoute = pendingRoute,
                         onPendingRouteHandled = { pendingRoute = null }
                     )
+                    // Có bản mới thì chặn toàn bộ app (kể cả màn đăng nhập) tới khi cập nhật
+                    UpdatePrompt()
                 }
             }
         }

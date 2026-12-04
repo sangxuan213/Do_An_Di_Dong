@@ -52,7 +52,7 @@ import kotlinx.coroutines.launch
 data class UpdatePublishState(
     val apkUrl: String = AppUpdateRepository.DEFAULT_APK_URL,
     val notes: String = "",
-    val force: Boolean = false,
+    val force: Boolean = true,
     val isSaving: Boolean = false,
     val message: String? = null
 )
@@ -149,10 +149,10 @@ fun UpdatePublishCard(viewModel: UpdatePublishViewModel = viewModel()) {
                 minLines = 2,
                 modifier = Modifier.fillMaxWidth()
             )
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Checkbox(checked = state.force, onCheckedChange = viewModel::onForceChange)
-                Text("Bắt buộc cập nhật (ẩn nút \"Để sau\")", fontSize = 13.sp)
-            }
+            Text(
+                "Máy nào chưa cài bản mới sẽ bị chặn và chỉ còn nút \"Cập nhật ngay\".",
+                fontSize = 13.sp, color = Color.Gray
+            )
             Button(
                 onClick = viewModel::publish,
                 enabled = !state.isSaving,
