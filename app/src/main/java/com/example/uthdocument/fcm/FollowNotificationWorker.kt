@@ -42,6 +42,15 @@ class FollowNotificationWorker(
 ) : CoroutineWorker(context, params) {
 
     override suspend fun doWork(): Result {
+        // Kiểm tra bản cập nhật app (không cần đăng nhập)
+        try {
+            UpdateNotifier.checkNow(applicationContext)
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            Log.w(TAG, "Không kiểm tra được bản cập nhật", e)
+        }
+
         val me = FirebaseAuth.getInstance().currentUser?.uid ?: return Result.success()
         var failed = false
         try {

@@ -1,5 +1,6 @@
 package com.example.uthdocument.ui.detail
 
+import com.example.uthdocument.ui.theme.AppColors
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -121,7 +122,7 @@ internal fun ReviewsTab(
             Card(
                 modifier = Modifier.fillMaxWidth(),
                 shape = RoundedCornerShape(12.dp),
-                colors = CardDefaults.cardColors(containerColor = Color.White),
+                colors = CardDefaults.cardColors(containerColor = AppColors.surface),
                 elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
             ) {
                 Column(modifier = Modifier.padding(16.dp)) {
@@ -227,7 +228,7 @@ private fun CommentItem(comment: Comment, canDelete: Boolean = false, onDelete: 
             modifier = Modifier
                 .size(36.dp)
                 .clip(CircleShape)
-                .background(Color(0xFFE6EDFF)),
+                .background(AppColors.tint),
             contentAlignment = Alignment.Center
         ) {
             Text(text = initial, color = UthBlue, fontWeight = FontWeight.Bold)

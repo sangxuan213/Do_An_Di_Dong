@@ -1,44 +1,49 @@
 package com.example.uthdocument.ui.theme
 
-import android.app.Activity
-import android.os.Build
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.darkColorScheme
-import androidx.compose.material3.dynamicDarkColorScheme
-import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.platform.LocalContext
+import androidx.compose.runtime.SideEffect
+import androidx.compose.ui.graphics.Color
 
-private val DarkColorScheme = darkColorScheme(
-    primary = Purple80,
-    secondary = PurpleGrey80,
-    tertiary = Pink80
-)
-
-private val LightColorScheme = lightColorScheme(
-    primary = UthBlue,
-    secondary = PurpleGrey40,
-    tertiary = Pink40
-)
-
+/** Giao diện của app: sáng / tối / theo hệ thống và màu chủ đạo, chọn ở màn Cá nhân → Giao diện. */
 @Composable
-fun UTHDocumentTheme(
-    // Các màn hình đang dùng màu sáng gán cứng (thẻ trắng, chữ xám) nên mặc định chạy giao diện sáng với màu UTH.
-    // Muốn bật lại chế độ tối/màu hệ thống thì đổi hai giá trị này (và sửa các màu gán cứng trước).
-    darkTheme: Boolean = false,
-    dynamicColor: Boolean = false,
-    content: @Composable () -> Unit
-) {
-    val colorScheme = when {
-        dynamicColor && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S -> {
-            val context = LocalContext.current
-            if (darkTheme) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
-        }
+fun UTHDocumentTheme(content: @Composable () -> Unit) {
+    val systemDark = isSystemInDarkTheme()
+    SideEffect { ThemeState.systemDark = systemDark }
 
-        darkTheme -> DarkColorScheme
-        else -> LightColorScheme
+    val colorScheme = if (ThemeState.isDark) {
+        darkColorScheme(
+            primary = AppColors.primary,
+            onPrimary = Color.White,
+            secondary = AppColors.deep,
+            onSecondary = Color.White,
+            background = AppColors.background,
+            onBackground = AppColors.onSurface,
+            surface = AppColors.surface,
+            onSurface = AppColors.onSurface,
+            surfaceVariant = AppColors.tint,
+            onSurfaceVariant = Color(0xFFB4BCC8),
+            primaryContainer = AppColors.tint,
+            onPrimaryContainer = AppColors.title
+        )
+    } else {
+        lightColorScheme(
+            primary = AppColors.primary,
+            onPrimary = Color.White,
+            secondary = AppColors.deep,
+            onSecondary = Color.White,
+            background = AppColors.background,
+            onBackground = AppColors.onSurface,
+            surface = AppColors.surface,
+            onSurface = AppColors.onSurface,
+            surfaceVariant = AppColors.tint,
+            onSurfaceVariant = Color(0xFF5A6472),
+            primaryContainer = AppColors.tint,
+            onPrimaryContainer = AppColors.title
+        )
     }
 
     MaterialTheme(

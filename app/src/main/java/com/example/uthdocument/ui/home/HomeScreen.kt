@@ -1,5 +1,6 @@
 package com.example.uthdocument.ui.home
 
+import com.example.uthdocument.ui.theme.AppColors
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -27,6 +28,7 @@ import androidx.compose.material.icons.filled.BookmarkBorder
 import androidx.compose.material.icons.filled.Category
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Description
+import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.Notifications
 import androidx.compose.material.icons.filled.PictureAsPdf
 import androidx.compose.material.icons.filled.PlayCircleFilled
@@ -69,22 +71,26 @@ import com.example.uthdocument.ui.bookmark.BookmarkViewModel
 import com.example.uthdocument.ui.chat.UnreadMessagesViewModel
 import com.example.uthdocument.ui.components.DocumentItem
 import com.example.uthdocument.ui.notifications.NotificationsViewModel
+import com.example.uthdocument.ui.profile.ProfileViewModel
 
-private val UthNavy = Color(0xFF002D58)
-private val UthTeal = Color(0xFF007B7A)
-private val UthBlue = Color(0xFF3B71F7)
-private val UthBackground = Color(0xFFF8FAFC)
+private val UthNavy: Color get() = AppColors.title
+private val UthTeal: Color get() = AppColors.primary
+private val UthBlue: Color get() = AppColors.primary
+private val UthBackground: Color get() = AppColors.background
 
 @Composable
 fun HomeScreen(
     onDocumentClick: (String) -> Unit = {},
     onNavigateToChat: () -> Unit = {},
     onNavigateToNotifications: () -> Unit = {},
+    onNavigateToEditProfile: () -> Unit = {},
     viewModel: HomeViewModel = viewModel(),
     bookmarkViewModel: BookmarkViewModel = viewModel(),
     notificationsViewModel: NotificationsViewModel = viewModel(),
-    unreadViewModel: UnreadMessagesViewModel = viewModel()
+    unreadViewModel: UnreadMessagesViewModel = viewModel(),
+    profileViewModel: ProfileViewModel = viewModel()
 ) {
+    val profile = profileViewModel.profile.collectAsState().value
     val recent = viewModel.recentDocuments.collectAsState().value
     val latest = viewModel.latestDocuments.collectAsState().value
     val bookmarkedIds = bookmarkViewModel.bookmarkedIds.collectAsState().value
@@ -140,7 +146,10 @@ fun HomeScreen(
                 onNavigateToChat = onNavigateToChat,
                 onNavigateToNotifications = onNavigateToNotifications,
                 unreadMessages = unreadMessages,
-                unseenNotifications = unseenNotifications
+                unseenNotifications = unseenNotifications,
+                userName = profile?.fullName,
+                userDetail = profile?.let { p -> listOf(p.faculty, p.className).filter { it.isNotBlank() }.joinToString(" • ") },
+                onEditProfile = onNavigateToEditProfile
             )
         }
 
@@ -236,7 +245,7 @@ fun HomeScreen(
                             .fillMaxWidth()
                             .padding(horizontal = 16.dp),
                         shape = RoundedCornerShape(12.dp),
-                        colors = CardDefaults.cardColors(containerColor = Color.White)
+                        colors = CardDefaults.cardColors(containerColor = AppColors.surface)
                     ) {
                         Text(
                             text = if (searchQuery.isNotBlank()) "Không có tài liệu đọc dở phù hợp." else "Bạn chưa có tài liệu nào đang đọc dở. Hãy bắt đầu học ngay nhé!",
@@ -297,7 +306,7 @@ fun HomeScreen(
                         .fillMaxWidth()
                         .padding(horizontal = 16.dp),
                     shape = RoundedCornerShape(12.dp),
-                    colors = CardDefaults.cardColors(containerColor = Color.White)
+                    colors = CardDefaults.cardColors(containerColor = AppColors.surface)
                 ) {
                     Text(
                         text = when {
@@ -333,7 +342,10 @@ private fun HomeHeaderBanner(
     onNavigateToChat: () -> Unit = {},
     onNavigateToNotifications: () -> Unit = {},
     unreadMessages: Int = 0,
-    unseenNotifications: Int = 0
+    unseenNotifications: Int = 0,
+    userName: String? = null,
+    userDetail: String? = null,
+    onEditProfile: () -> Unit = {}
 ) {
     Box(
         modifier = Modifier
@@ -341,7 +353,7 @@ private fun HomeHeaderBanner(
             .clip(RoundedCornerShape(bottomStart = 24.dp, bottomEnd = 24.dp))
             .background(
                 brush = Brush.verticalGradient(
-                    colors = listOf(UthNavy, UthTeal)
+                    colors = listOf(AppColors.deep, UthTeal)
                 )
             )
             .padding(top = 24.dp, start = 20.dp, end = 20.dp, bottom = 24.dp)
@@ -352,18 +364,60 @@ private fun HomeHeaderBanner(
                 horizontalArrangement = Arrangement.SpaceBetween,
                 modifier = Modifier.fillMaxWidth()
             ) {
-                Column(modifier = Modifier.weight(1f)) {
-                    Text(
-                        text = "Xin chào Sinh viên UTH 👋",
-                        fontSize = 20.sp,
-                        fontWeight = FontWeight.Bold,
-                        color = Color.White
-                    )
-                    Text(
-                        text = "Hệ thống quản lý & học tập tài liệu UTH",
-                        fontSize = 13.sp,
-                        color = Color.White.copy(alpha = 0.8f)
-                    )
+                // Ảnh đại diện + lời chào: bấm vào để chỉnh sửa thông tin cá nhân
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    modifier = Modifier
+                        .weight(1f)
+                        .clip(RoundedCornerShape(12.dp))
+                        .clickable(onClick = onEditProfile)
+                        .padding(vertical = 2.dp)
+                ) {
+                    val initial = userName?.trim()?.split(" ")?.lastOrNull()?.firstOrNull()?.uppercase() ?: "U"
+                    Box {
+                        Box(
+                            modifier = Modifier
+                                .size(44.dp)
+                                .clip(CircleShape)
+                                .background(Color.White.copy(alpha = 0.25f)),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Text(initial, color = Color.White, fontWeight = FontWeight.Bold, fontSize = 18.sp)
+                        }
+                        Box(
+                            modifier = Modifier
+                                .align(Alignment.BottomEnd)
+                                .size(18.dp)
+                                .clip(CircleShape)
+                                .background(Color.White),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Icon(
+                                imageVector = Icons.Default.Edit,
+                                contentDescription = "Chỉnh sửa thông tin",
+                                tint = UthTeal,
+                                modifier = Modifier.size(11.dp)
+                            )
+                        }
+                    }
+                    Spacer(modifier = Modifier.width(12.dp))
+                    Column {
+                        Text(
+                            text = "Xin chào, ${userName?.trim()?.split(" ")?.lastOrNull() ?: "Sinh viên UTH"} 👋",
+                            fontSize = 20.sp,
+                            fontWeight = FontWeight.Bold,
+                            color = Color.White,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis
+                        )
+                        Text(
+                            text = userDetail?.takeIf { it.isNotBlank() } ?: "Chạm để cập nhật thông tin của bạn",
+                            fontSize = 13.sp,
+                            color = Color.White.copy(alpha = 0.8f),
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis
+                        )
+                    }
                 }
 
                 Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -489,7 +543,7 @@ private fun InProgessDocumentCard(
         modifier = Modifier
             .width(220.dp),
         shape = RoundedCornerShape(16.dp),
-        colors = CardDefaults.cardColors(containerColor = Color.White),
+        colors = CardDefaults.cardColors(containerColor = AppColors.surface),
         elevation = CardDefaults.cardElevation(defaultElevation = 3.dp)
     ) {
         Column(

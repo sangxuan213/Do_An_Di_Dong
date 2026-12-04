@@ -1,5 +1,6 @@
 package com.example.uthdocument.ui.main
 
+import com.example.uthdocument.ui.theme.AppColors
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
@@ -56,11 +57,13 @@ fun MainScreen(
     onNavigateToMessages: () -> Unit = {},
     onNavigateToNotifications: () -> Unit = {},
     onNavigateToDownloads: () -> Unit = {},
+    onNavigateToEditProfile: () -> Unit = {},
     onLogout: () -> Unit = {}
 ) {
     AccountLockGuard(onLocked = onLogout)
     ExitConfirmHandler()
     RequestNotificationPermission()
+    UpdatePrompt()
 
     // rememberSaveable: quay lại từ màn chi tiết vẫn ở đúng tab cũ
     var selectedItem by rememberSaveable { mutableIntStateOf(0) }
@@ -72,13 +75,13 @@ fun MainScreen(
         BottomNavItem.Profile
     )
 
-    val uthBlue = Color(0xFF3B71F7) // Màu xanh theo design của bạn (ước lượng)
+    val uthBlue = AppColors.primary // Màu xanh theo design của bạn (ước lượng)
     val unselectedColor = Color(0xFFA0AAB9)
 
     Scaffold(
         bottomBar = {
             NavigationBar(
-                containerColor = Color.White,
+                containerColor = AppColors.surface,
                 tonalElevation = 8.dp
             ) {
                 items.forEachIndexed { index, item ->
@@ -143,7 +146,8 @@ fun MainScreen(
                 BottomNavItem.Home -> HomeScreen(
                     onDocumentClick = onDocumentClick,
                     onNavigateToChat = onNavigateToMessages,
-                    onNavigateToNotifications = onNavigateToNotifications
+                    onNavigateToNotifications = onNavigateToNotifications,
+                    onNavigateToEditProfile = onNavigateToEditProfile
                 )
                 BottomNavItem.Library -> LibraryScreen(onDocumentClick = onDocumentClick)
                 BottomNavItem.Courses -> CoursesScreen(onCourseClick = onCourseClick)
@@ -152,7 +156,8 @@ fun MainScreen(
                     onNavigateToAdmin = onNavigateToAdmin,
                     onNavigateToMyDocuments = onNavigateToMyDocuments,
                     onNavigateToMessages = onNavigateToMessages,
-                    onNavigateToDownloads = onNavigateToDownloads
+                    onNavigateToDownloads = onNavigateToDownloads,
+                    onNavigateToEditProfile = onNavigateToEditProfile
                 )
                 BottomNavItem.Empty -> {} // Không làm gì cả, đây là khoảng trống cho FAB
             }

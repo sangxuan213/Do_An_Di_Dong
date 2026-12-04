@@ -1,5 +1,6 @@
 package com.example.uthdocument.ui.admin
 
+import com.example.uthdocument.ui.theme.AppColors
 import android.widget.Toast
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -75,9 +76,9 @@ import com.example.uthdocument.domain.model.UserRole
 import com.example.uthdocument.ui.util.formatTimeAgo
 import com.example.uthdocument.ui.util.normalizedForSearch
 
-private val UthNavy = Color(0xFF002D58)
-private val UthTeal = Color(0xFF007B7A)
-private val UthBackground = Color(0xFFF8FAFC)
+private val UthNavy: Color get() = AppColors.title
+private val UthTeal: Color get() = AppColors.primary
+private val UthBackground: Color get() = AppColors.background
 private val DangerRed = Color(0xFFD32F2F)
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -116,7 +117,7 @@ fun AdminScreen(
                         Icon(Icons.Default.Refresh, contentDescription = "Làm mới", tint = Color.White)
                     }
                 },
-                colors = TopAppBarDefaults.topAppBarColors(containerColor = UthNavy)
+                colors = TopAppBarDefaults.topAppBarColors(containerColor = AppColors.deep)
             )
         }
     ) { innerPadding ->
@@ -126,7 +127,7 @@ fun AdminScreen(
                 .padding(innerPadding)
                 .background(UthBackground)
         ) {
-            TabRow(selectedTabIndex = selectedTab, containerColor = Color.White) {
+            TabRow(selectedTabIndex = selectedTab, containerColor = AppColors.surface) {
                 Tab(selected = selectedTab == 0, onClick = { selectedTab = 0 }, text = { Text("Tổng quan") })
                 Tab(selected = selectedTab == 1, onClick = { selectedTab = 1 }, text = { Text("Tài khoản (${state.users.size})") })
                 Tab(selected = selectedTab == 2, onClick = { selectedTab = 2 }, text = { Text("Tài liệu (${documents?.size ?: 0})") })
@@ -218,6 +219,8 @@ private fun OverviewTab(
             }
         }
 
+        item { UpdatePublishCard() }
+
         item {
             Button(
                 onClick = onAddDocument,
@@ -240,7 +243,7 @@ private fun StatCard(title: String, value: String, color: Color, modifier: Modif
     Card(
         modifier = modifier,
         shape = RoundedCornerShape(12.dp),
-        colors = CardDefaults.cardColors(containerColor = Color.White),
+        colors = CardDefaults.cardColors(containerColor = AppColors.surface),
         elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
     ) {
         Column(modifier = Modifier.padding(14.dp)) {
@@ -260,7 +263,7 @@ private fun SectionCard(content: @Composable () -> Unit) {
     Card(
         modifier = Modifier.fillMaxWidth(),
         shape = RoundedCornerShape(12.dp),
-        colors = CardDefaults.cardColors(containerColor = Color.White),
+        colors = CardDefaults.cardColors(containerColor = AppColors.surface),
         elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
     ) {
         Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) { content() }
@@ -278,7 +281,7 @@ private fun BarRow(label: String, count: Int, max: Int, color: Color) {
                 .weight(1f)
                 .height(8.dp)
                 .clip(RoundedCornerShape(4.dp))
-                .background(Color(0xFFE8ECF2))
+                .background(AppColors.tint)
         ) {
             Box(
                 modifier = Modifier
@@ -425,7 +428,7 @@ private fun UserCard(
     Card(
         modifier = Modifier.fillMaxWidth(),
         shape = RoundedCornerShape(12.dp),
-        colors = CardDefaults.cardColors(containerColor = if (user.disabled) Color(0xFFFDF0F0) else Color.White),
+        colors = CardDefaults.cardColors(containerColor = if (user.disabled) AppColors.dangerTint else AppColors.surface),
         elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
     ) {
         Column(modifier = Modifier.padding(14.dp)) {
@@ -598,7 +601,7 @@ private fun DocumentsTab(
                     Card(
                         modifier = Modifier.fillMaxWidth(),
                         shape = RoundedCornerShape(12.dp),
-                        colors = CardDefaults.cardColors(containerColor = Color.White),
+                        colors = CardDefaults.cardColors(containerColor = AppColors.surface),
                         elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
                     ) {
                         Column(modifier = Modifier.padding(14.dp)) {

@@ -1,5 +1,6 @@
 package com.example.uthdocument.ui.add
 
+import com.example.uthdocument.ui.theme.AppColors
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Arrangement
@@ -239,17 +240,17 @@ fun AddDocumentScreen(
 private fun HowToCard() {
     Card(
         modifier = Modifier.fillMaxWidth(),
-        colors = CardDefaults.cardColors(containerColor = Color(0xFFE8F1FF))
+        colors = CardDefaults.cardColors(containerColor = AppColors.tint)
     ) {
         Column(modifier = Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-            Text("Cách lấy đường dẫn", fontWeight = FontWeight.SemiBold, color = Color(0xFF002D58))
+            Text("Cách lấy đường dẫn", fontWeight = FontWeight.SemiBold, color = AppColors.title)
             Text(
                 "• Google Drive: bấm Chia sẻ → đặt \"Bất kỳ ai có đường liên kết\" → Sao chép liên kết.\n" +
                     "• GitHub: mở tệp trong kho (repo công khai) rồi dán địa chỉ trang.\n" +
                     "• Dropbox hoặc liên kết tải trực tiếp .pdf, .docx, .pptx cũng dùng được.\n" +
                     "App sẽ kiểm tra liên kết trước khi lưu.",
                 fontSize = 12.sp,
-                color = Color(0xFF002D58)
+                color = AppColors.title
             )
         }
     }

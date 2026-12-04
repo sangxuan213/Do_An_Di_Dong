@@ -1,5 +1,6 @@
 package com.example.uthdocument.ui.detail
 
+import com.example.uthdocument.ui.theme.AppColors
 import android.graphics.Bitmap
 import android.graphics.Color as AndroidColor
 import android.graphics.pdf.PdfRenderer
@@ -92,7 +93,7 @@ fun PdfViewer(
 
     DisposableEffect(renderer) { onDispose { renderer.close() } }
 
-    BoxWithConstraints(modifier = modifier.background(Color(0xFFEEEEEE))) {
+    BoxWithConstraints(modifier = modifier.background(AppColors.background)) {
         val widthPx = with(LocalDensity.current) { maxWidth.roundToPx() }
 
         val initialPage = remember(file, documentId) {
