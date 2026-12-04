@@ -1,5 +1,6 @@
 package com.example.uthdocument.ui.chat
 
+import com.example.uthdocument.ui.theme.AppColors
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -114,7 +115,7 @@ private fun ConversationRow(conversation: Conversation, myId: String?, onClick: 
             Text(
                 text = preview,
                 fontSize = 13.sp,
-                color = if (conversation.unread) Color.Black else Color.Gray,
+                color = if (conversation.unread) AppColors.onSurface else Color.Gray,
                 fontWeight = if (conversation.unread) FontWeight.SemiBold else FontWeight.Normal,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis

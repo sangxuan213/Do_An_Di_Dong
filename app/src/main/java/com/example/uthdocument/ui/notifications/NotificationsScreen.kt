@@ -1,5 +1,6 @@
 package com.example.uthdocument.ui.notifications
 
+import com.example.uthdocument.ui.theme.AppColors
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
@@ -107,7 +108,7 @@ private fun NotificationRow(notification: AppNotification, isNew: Boolean, onCli
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .background(if (isNew) Color(0xFFE6EDFF) else Color.Transparent)
+            .background(if (isNew) AppColors.tint else Color.Transparent)
             .clickable(onClick = onClick)
             .padding(horizontal = 16.dp, vertical = 12.dp),
         verticalAlignment = Alignment.CenterVertically

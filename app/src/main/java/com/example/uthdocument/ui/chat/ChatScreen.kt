@@ -1,5 +1,6 @@
 package com.example.uthdocument.ui.chat
 
+import com.example.uthdocument.ui.theme.AppColors
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -149,11 +150,11 @@ private fun MessageBubble(message: ChatMessage, mine: Boolean) {
     ) {
         Text(
             text = message.text,
-            color = if (mine) Color.White else Color.Black,
+            color = if (mine) Color.White else AppColors.onSurface,
             modifier = Modifier
                 .widthIn(max = 280.dp)
                 .clip(RoundedCornerShape(16.dp))
-                .background(if (mine) UthBlue else Color(0xFFEDEFF5))
+                .background(if (mine) UthBlue else AppColors.tint)
                 .padding(horizontal = 12.dp, vertical = 8.dp)
         )
         Text(

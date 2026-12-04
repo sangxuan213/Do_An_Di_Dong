@@ -1,5 +1,6 @@
 package com.example.uthdocument.ui.social
 
+import com.example.uthdocument.ui.theme.AppColors
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Row
@@ -41,7 +42,7 @@ fun SocialShortcuts(
     Card(
         modifier = Modifier.fillMaxWidth(),
         shape = RoundedCornerShape(12.dp),
-        colors = CardDefaults.cardColors(containerColor = Color.White),
+        colors = CardDefaults.cardColors(containerColor = AppColors.surface),
         elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
     ) {
         ShortcutRow(title = "Tài liệu của tôi", onClick = onMyDocuments)

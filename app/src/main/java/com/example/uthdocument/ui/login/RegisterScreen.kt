@@ -1,5 +1,6 @@
 package com.example.uthdocument.ui.login
 
+import com.example.uthdocument.ui.theme.AppColors
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
@@ -57,8 +58,8 @@ fun RegisterScreen(
 
     LaunchedEffect(state.registered) { if (state.registered) onRegisterSuccess() }
 
-    val uthTeal = Color(0xFF007B7A)
-    val uthNavy = Color(0xFF002D58)
+    val uthTeal = AppColors.primary
+    val uthNavy = AppColors.title
 
     val submit = {
         viewModel.register(fullName, studentId, faculty, className, email, password, confirmPassword)

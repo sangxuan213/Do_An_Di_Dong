@@ -1,5 +1,6 @@
 package com.example.uthdocument.ui.detail
 
+import com.example.uthdocument.ui.theme.AppColors
 import android.content.Context
 import android.content.Intent
 import android.widget.Toast
@@ -211,7 +212,7 @@ private fun TableRowView(row: DocBlock.TableRow) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .background(Color(0xFFF3F5FA), RoundedCornerShape(6.dp))
+            .background(AppColors.tint, RoundedCornerShape(6.dp))
             .padding(8.dp),
         horizontalArrangement = Arrangement.spacedBy(8.dp)
     ) {
@@ -252,7 +253,7 @@ private fun SlideCard(slide: SlideContent, total: Int) {
     Card(
         modifier = Modifier.fillMaxWidth(),
         shape = RoundedCornerShape(12.dp),
-        colors = CardDefaults.cardColors(containerColor = Color.White),
+        colors = CardDefaults.cardColors(containerColor = AppColors.surface),
         elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
     ) {
         Column(

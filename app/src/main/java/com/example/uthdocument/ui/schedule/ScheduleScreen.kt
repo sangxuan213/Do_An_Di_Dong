@@ -1,5 +1,6 @@
 package com.example.uthdocument.ui.schedule
 
+import com.example.uthdocument.ui.theme.AppColors
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -99,7 +100,7 @@ private fun DayChip(
     Column(
         modifier = modifier
             .clip(RoundedCornerShape(12.dp))
-            .background(if (selected) UthBlue else Color(0xFFF0F3FA))
+            .background(if (selected) UthBlue else AppColors.tint)
             .clickable(onClick = onClick)
             .padding(vertical = 10.dp),
         horizontalAlignment = Alignment.CenterHorizontally
@@ -107,7 +108,7 @@ private fun DayChip(
         Text(
             text = day.shortLabel,
             fontWeight = FontWeight.SemiBold,
-            color = if (selected) Color.White else Color(0xFF4A5568)
+            color = if (selected) Color.White else AppColors.onSurface
         )
         Spacer(modifier = Modifier.height(4.dp))
         // chấm báo hiệu ngày đó có tiết học
@@ -131,7 +132,7 @@ private fun SessionCard(session: ClassSession) {
     Card(
         modifier = Modifier.fillMaxWidth(),
         shape = RoundedCornerShape(12.dp),
-        colors = CardDefaults.cardColors(containerColor = Color.White),
+        colors = CardDefaults.cardColors(containerColor = AppColors.surface),
         elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
     ) {
         Row(
