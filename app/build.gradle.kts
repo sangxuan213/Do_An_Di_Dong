@@ -20,14 +20,16 @@ android {
             storePassword = "android"
             keyAlias = "androiddebugkey"
             keyPassword = "android"
+            enableV1Signing = true   // máy OPPO/Realme/OnePlus cần chữ ký v1
+            enableV2Signing = true
         }
     }
     defaultConfig {
         applicationId = "com.example.uthdocument"
         minSdk = 24
         targetSdk = 37
-        versionCode = 5
-        versionName = "3.3"
+        versionCode = 6
+        versionName = "3.4"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
